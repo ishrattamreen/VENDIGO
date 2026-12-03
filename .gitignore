@@ -2,7 +2,11 @@
 dist/
 .env
 .env.local
+<<<<<<< HEAD
 .DS_Store
 .env.*
 !.env.example
 **/api.backup.js
+=======
+.DS_Store
+>>>>>>> 095d1be83b80242797064ace056eb388a8ea58d1
