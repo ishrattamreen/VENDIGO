@@ -1,0 +1,987 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'DM Sans', sans-serif; background: #f6f7f4; color: #202820; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+
+.app-shell { min-height: 100vh; }
+.sidebar { width: 245px; background: #14291f; color: white; position: fixed; inset: 0 auto 0 0; padding: 27px 17px; display: flex; flex-direction: column; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 34px; }
+.brand-icon { width: 42px; height: 42px; border-radius: 13px; background: #d4f36b; color: #14291f; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+.brand h2 { font: 800 20px Manrope, sans-serif; letter-spacing: 1px; margin: 0; }
+.brand span { color: #b8c8bd; font-size: 11px; }
+.menu-label, .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: #91a99a; }
+.menu-label { padding: 0 12px 12px; }
+.sidebar nav { display: grid; gap: 6px; }
+.nav-item { border: 0; background: transparent; color: #c5d2c9; border-radius: 9px; text-align: left; padding: 12px 11px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.nav-item:hover, .nav-item.active { background: #294537; color: #d8f68b; }
+.nav-icon { width: 20px; text-align: center; font-size: 18px; }
+.nav-count { margin-left: auto; background: #d4f36b; color: #14291f; border-radius: 20px; padding: 2px 7px; font-size: 10px; font-weight: 800; }
+.sidebar-bottom { margin-top: auto; padding: 17px 7px 0; border-top: 1px solid #355043; display: flex; gap: 10px; align-items: center; }
+.profile-avatar { width: 35px; height: 35px; border-radius: 50%; background: #d4f36b; color: #14291f; display: grid; place-items: center; font-weight: 800; }
+.sidebar-bottom strong, .sidebar-bottom span { display: block; font-size: 11px; }
+.sidebar-bottom span { color: #9eb1a4; margin-top: 3px; }
+
+.main-area { margin-left: 245px; padding: 0 42px 25px; max-width: 1600px; }
+.topbar { min-height: 105px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8ebe5; margin-bottom: 30px; }
+.topbar h1 { font: 800 25px Manrope, sans-serif; margin: 4px 0 0; }
+.topbar .eyebrow { color: #8a958b; }
+.notification-button { border: 1px solid #e2e7df; background: white; border-radius: 9px; padding: 10px 14px; color: #35483b; font-size: 12px; }
+.welcome-banner { border-radius: 17px; padding: 35px 39px; min-height: 245px; background: #dff0d6; display: flex; align-items: center; justify-content: space-between; overflow: hidden; }
+.banner-tag, .market-banner span { color: #527b42; font-size: 10px; letter-spacing: 1.5px; font-weight: 800; }
+.welcome-banner h2, .market-banner h2 { font: 800 32px Manrope, sans-serif; line-height: 1.2; margin: 12px 0; letter-spacing: -1px; }
+.welcome-banner p, .market-banner p { color: #617262; font-size: 13px; max-width: 460px; line-height: 1.7; }
+.banner-art { font-size: 100px; padding: 0 35px; }
+.light-button { background: #1b3828; color: white; border: 0; border-radius: 8px; padding: 12px 17px; font-weight: 700; font-size: 12px; margin-top: 10px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 22px 0 34px; }
+.stat-card { background: white; border: 1px solid #edf0e9; border-radius: 12px; padding: 18px; display: flex; align-items: center; gap: 13px; }
+.stat-icon, .feature-icon { width: 39px; height: 39px; border-radius: 11px; display: grid; place-items: center; background: #edf5e7; color: #456d39; font-size: 20px; }
+.stat-card strong, .stat-card span { display: block; }
+.stat-card strong { font: 800 22px Manrope; }
+.stat-card span { color: #879087; font-size: 11px; margin-top: 3px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 16px; }
+.section-heading h2, .results-heading h2 { font: 800 19px Manrope; margin: 0 0 5px; }
+.section-heading p { color: #899188; margin: 0; font-size: 12px; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.feature-card { text-align: left; background: white; border: 1px solid #e9ede6; border-radius: 12px; padding: 19px; transition: .2s; }
+.feature-card:hover, .vendor-card:hover { transform: translateY(-3px); box-shadow: 0 9px 25px #1a33200d; }
+.feature-card h3 { font: 700 14px Manrope; margin: 15px 0 6px; }
+.feature-card p { font-size: 11px; color: #879087; line-height: 1.6; min-height: 35px; }
+.feature-arrow { color: #537c40; font-size: 11px; font-weight: 800; }
+.demo-pill { background: #edf4e7; color: #557346; padding: 7px 10px; border-radius: 30px; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+
+.vendor-panel, .form-card, .table-card { background: white; border: 1px solid #e9ede6; border-radius: 13px; padding: 23px; margin-bottom: 20px; }
+.vendor-panel-top { display: flex; align-items: center; gap: 15px; padding-bottom: 22px; }
+.large-avatar { width: 58px; height: 58px; background: #edf5e7; border-radius: 15px; display: grid; place-items: center; font-size: 30px; }
+.vendor-panel-top h2 { margin: 0 0 5px; font: 800 19px Manrope; }
+.vendor-panel-top p { margin: 0; color: #7e897f; font-size: 12px; }
+.live-status { border-top: 1px solid #edf0e9; border-bottom: 1px solid #edf0e9; padding: 17px 0; display: flex; justify-content: space-between; align-items: center; }
+.live-status strong { font-size: 13px; }
+.live-status p { color: #899188; font-size: 11px; margin: 5px 0 0; }
+.live-button { border: 0; background: #edf0e9; color: #59645a; padding: 11px 15px; border-radius: 8px; font-weight: 700; font-size: 11px; }
+.live-button.on { background: #e5f5d7; color: #477632; }
+.compact { grid-template-columns: repeat(2, minmax(150px, 1fr)); margin-bottom: 0; }
+.form-card label { display: block; font-size: 11px; font-weight: 700; color: #59665a; margin: 13px 0 7px; }
+.form-card input, .form-card select, .search-box input { width: 100%; border: 1px solid #e3e8df; border-radius: 8px; padding: 11px 12px; background: #fff; outline: none; color: #253328; }
+.form-card input:focus, .form-card select:focus, .search-box input:focus { border-color: #87a96e; }
+.hint, .muted { color: #8b958c; font-size: 11px; }
+.form-title { font: 800 15px Manrope; margin-bottom: 15px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.primary-button { background: #1b3828; color: white; border: 0; border-radius: 8px; padding: 12px 16px; font-size: 11px; font-weight: 700; margin-top: 17px; }
+.primary-button:hover, .light-button:hover { background: #345b3d; }
+.table-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.table-heading h3, .table-card h3 { font: 800 14px Manrope; margin: 0; }
+.table-heading span { color: #8b958c; font-size: 11px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { color: #8b958c; font-size: 9px; letter-spacing: 1px; padding: 12px; }
+td { border-top: 1px solid #f0f2ed; padding: 14px 12px; font-size: 11px; color: #667168; }
+td strong { color: #26372b; }
+.stock-pill { background: #edf5e7; color: #557b42; padding: 5px 8px; border-radius: 20px; font-size: 10px; }
+
+.market-banner { background: #e8f0df; border-radius: 15px; padding: 29px 32px; }
+.market-banner h2 { font-size: 27px; }
+.search-box { background: white; border: 1px solid #e6ebe2; border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; margin: 19px 0 25px; }
+.search-box span { font-size: 22px; color: #69805e; }
+.search-box input { border: 0; padding: 8px; }
+.search-box button { border: 0; background: transparent; color: #69805e; font-size: 11px; font-weight: 700; }
+.results-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.results-heading span { color: #8b958c; font-size: 11px; }
+.vendor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.vendor-card { background: white; border: 1px solid #e9ede6; border-radius: 12px; padding: 18px; transition: .2s; }
+.vendor-card-top { display: flex; justify-content: space-between; align-items: center; }
+.vendor-emoji { font-size: 28px; background: #eff5e9; border-radius: 10px; width: 48px; height: 48px; display: grid; place-items: center; }
+.status { border-radius: 20px; padding: 5px 8px; font-size: 9px; font-weight: 800; }
+.status.live { color: #4c8038; background: #edf7e7; }
+.status.offline { color: #818781; background: #f0f1ef; }
+.vendor-card h3 { font: 800 14px Manrope; margin: 14px 0 4px; }
+.vendor-card p { font-size: 11px; }
+.vendor-detail { font-size: 11px; color: #566657; margin: 13px 0; }
+.vendor-detail span { color: #899188; }
+.product-preview { color: #879087; min-height: 28px; line-height: 1.5; }
+.outline-button { border: 1px solid #dce5d7; color: #42643b; background: white; border-radius: 8px; padding: 10px 12px; font-size: 10px; font-weight: 800; }
+.outline-button:hover { background: #f2f7ed; }
+.vendor-card .outline-button { width: 100%; margin-top: 8px; }
+
+.map-demo { height: 370px; background-color: #e8efdf; border-radius: 15px; position: relative; overflow: hidden; margin-bottom: 20px; background-image: radial-gradient(#c9d9be 1px, transparent 1px); background-size: 22px 22px; }
+.map-road { position: absolute; height: 15px; background: #fffdf4; border: 1px solid #dce3d2; border-left: 0; border-right: 0; width: 120%; top: 45%; left: -10%; transform: rotate(-15deg); }
+.road-two { top: 65%; transform: rotate(25deg); }
+.road-three { top: 20%; transform: rotate(45deg); }
+.map-area { position: absolute; color: #899c81; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.area-one { top: 22%; left: 15%; }.area-two { top: 54%; right: 15%; }.area-three { bottom: 14%; left: 43%; }
+.map-marker { position: absolute; width: 42px; height: 42px; border-radius: 50% 50% 50% 5px; background: #1b3828; color: white; display: grid; place-items: center; transform: rotate(-45deg); box-shadow: 0 4px 12px #263b2940; }
+.map-marker span { transform: rotate(45deg); }
+.marker-one { top: 35%; left: 35%; }.marker-two { top: 54%; left: 69%; }.marker-three { top: 18%; left: 76%; }
+.map-legend { position: absolute; bottom: 14px; left: 14px; background: white; border-radius: 9px; padding: 12px 15px; display: grid; gap: 6px; font-size: 10px; box-shadow: 0 3px 12px #0000000c; }
+.map-legend small { color: #8b958c; }
+
+.request-info { display: flex; align-items: center; gap: 14px; background: #edf4e7; padding: 17px; border-radius: 11px; margin-bottom: 20px; }
+.request-info > span { font-size: 25px; color: #557b42; }
+.request-info h3 { margin: 0 0 5px; font: 800 13px Manrope; }
+.request-info p { margin: 0; color: #718070; font-size: 11px; line-height: 1.6; }
+.full-button { width: 100%; }
+.request-history { margin-top: 22px; }
+.activity-row { padding: 10px 0; border-bottom: 1px solid #eff1ed; font-size: 11px; color: #637364; }
+.notification-list { display: grid; gap: 10px; }
+.notification-card { background: white; border: 1px solid #e9ede6; border-radius: 11px; padding: 17px; display: flex; align-items: center; gap: 13px; }
+.notification-icon { width: 38px; height: 38px; background: #edf5e7; border-radius: 10px; display: grid; place-items: center; font-size: 19px; color: #557b42; }
+.notification-card strong { font-size: 12px; }
+.notification-card p { margin: 5px 0 0; color: #899188; font-size: 10px; }
+.notification-card > span { margin-left: auto; color: #63874d; font-size: 10px; }
+.empty-state { padding: 35px; text-align: center; color: #899188; background: white; border-radius: 12px; font-size: 12px; }
+footer { border-top: 1px solid #e8ebe5; margin-top: 45px; padding: 18px 0; color: #98a098; font-size: 10px; }
+
+@media (max-width: 1050px) {
+  .main-area { padding: 0 25px; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .vendor-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .sidebar { width: 65px; padding: 15px 8px; }
+  .brand { padding: 0 3px 25px; }
+  .brand > div:last-child, .menu-label, .nav-item:not(.active) { }
+  .brand h2, .brand span, .menu-label, .nav-item { font-size: 0; }
+  .brand-icon { width: 42px; flex-shrink: 0; }
+  .nav-item { justify-content: center; padding: 13px 4px; }
+  .nav-icon { font-size: 19px; }
+  .nav-count { display: none; }
+  .sidebar-bottom { justify-content: center; }
+  .sidebar-bottom > div:last-child { display: none; }
+  .main-area { margin-left: 65px; padding: 0 14px; }
+  .topbar { min-height: 85px; }
+  .topbar h1 { font-size: 20px; }
+  .notification-button span { display: none; }
+  .welcome-banner { padding: 23px; }
+  .welcome-banner h2 { font-size: 24px; }
+  .banner-art { font-size: 54px; padding: 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .stat-card { padding: 12px; gap: 8px; }
+  .stat-card strong { font-size: 18px; }
+  .feature-grid, .vendor-grid, .form-grid { grid-template-columns: 1fr; }
+  .market-banner { padding: 22px; }
+  .market-banner h2 { font-size: 23px; }
+  .table-scroll { overflow-x: auto; }
+  table { min-width: 440px; }
+  .section-heading h2 { font-size: 17px; }
+}
+
+/* VENDIGO visual refinement */
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+body {
+  color: #20352a;
+  background: #f7f8f4;
+}
+
+.topbar h1,
+.section-heading h2,
+.results-heading h2,
+.welcome-banner h2,
+.market-banner h2 {
+  color: #193a2a !important;
+}
+
+.welcome-banner {
+  background: linear-gradient(115deg, #e5f0dc, #d5e9cb);
+}
+
+.welcome-banner p,
+.market-banner p {
+  color: #526b58;
+}
+
+.stat-card,
+.feature-card,
+.vendor-card,
+.form-card,
+.table-card {
+  box-shadow: 0 3px 15px rgba(31, 57, 39, 0.035);
+}
+
+.stat-card:hover,
+.feature-card:hover,
+.vendor-card:hover {
+  border-color: #cbdcc2;
+}
+
+.primary-button,
+.light-button {
+  background: #1d4933;
+}
+
+.primary-button:hover,
+.light-button:hover {
+  background: #2c6245;
+}
+
+.nav-item.active {
+  background: #294b38;
+  color: #d9f477;
+}
+
+.map-wrapper {
+  overflow: hidden;
+  border: 1px solid #dfe7d9;
+  border-radius: 16px;
+  background: #e9eee5;
+  box-shadow: 0 8px 25px rgba(31, 57, 39, 0.08);
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 440px;
+  z-index: 1;
+}
+
+.map-disclaimer {
+  margin: 10px 2px 20px;
+  color: #849084;
+  font-size: 11px;
+}
+
+.leaflet-popup-content {
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .leaflet-map {
+    height: 350px;
+  }
+}
+
+/* =====================================
+   VENDIGO — FOREST / CREAM / CORAL THEME
+===================================== */
+
+:root {
+  --forest: #183D2B;
+  --forest-light: #28543D;
+  --cream: #F7F1E5;
+  --coral: #E98268;
+  --coral-light: #FBE8E1;
+  --sage: #DCE8D8;
+  --text-main: #26372D;
+  --text-muted: #778278;
+}
+
+body {
+  background: var(--cream) !important;
+  color: var(--text-main) !important;
+}
+
+.sidebar {
+  background: var(--forest) !important;
+}
+
+.brand-icon,
+.profile-avatar {
+  background: var(--coral) !important;
+  color: white !important;
+}
+
+.nav-item {
+  color: #E6EDE6 !important;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  background: var(--forest-light) !important;
+  color: #FFFFFF !important;
+}
+
+.nav-count {
+  background: var(--coral) !important;
+  color: white !important;
+}
+
+.main-area {
+  background: var(--cream);
+}
+
+.topbar {
+  border-color: #E8DFD0 !important;
+}
+
+.topbar h1,
+.section-heading h2,
+.results-heading h2,
+.welcome-banner h2,
+.market-banner h2,
+.vendor-card h3,
+.vendor-panel-top h2 {
+  color: var(--forest) !important;
+}
+
+.welcome-banner,
+.market-banner {
+  background: var(--sage) !important;
+}
+
+.stat-card,
+.feature-card,
+.vendor-card,
+.form-card,
+.table-card,
+.notification-card {
+  background: #FFFCF6 !important;
+  border-color: #EAE3D7 !important;
+}
+
+.stat-icon,
+.feature-icon,
+.large-avatar,
+.vendor-emoji,
+.notification-icon {
+  background: var(--sage) !important;
+  color: var(--forest) !important;
+}
+
+.primary-button,
+.light-button {
+  background: var(--forest) !important;
+  color: white !important;
+}
+
+.primary-button:hover,
+.light-button:hover {
+  background: var(--forest-light) !important;
+}
+
+.request-info {
+  background: var(--coral-light) !important;
+}
+
+.request-info > span {
+  color: #C85F49 !important;
+}
+
+.request-stop-button,
+.stop-button,
+.request-button,
+.coral-button {
+  background: var(--coral) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.request-stop-button:hover,
+.stop-button:hover,
+.request-button:hover,
+.coral-button:hover {
+  background: #CF7059 !important;
+}
+
+.status.live {
+  color: var(--forest) !important;
+  background: var(--sage) !important;
+}
+
+.status.offline {
+  color: #777 !important;
+  background: #EEEAE2 !important;
+}
+
+.demo-pill {
+  background: var(--coral-light) !important;
+  color: #A84E3D !important;
+}
+
+.notification-button {
+  background: #FFFCF6 !important;
+  border-color: #EAE3D7 !important;
+  color: var(--forest) !important;
+}
+
+
+/* =========================================
+   VENDIGO TYPOGRAPHY SYSTEM
+   CINZEL + MULISH + ARIMA MADURAI
+========================================= */
+
+:root {
+  --font-brand: "Cinzel", serif;
+  --font-body: "Mulish", sans-serif;
+  --font-heading: "Arima Madurai", serif;
+}
+
+/* Main application text */
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+/* VENDIGO brand title and logo */
+.sidebar h1,
+.sidebar .brand-name,
+.sidebar .logo-text,
+.brand h1,
+.brand-name,
+.brand-title,
+.logo-text,
+[class*="brand"] h1 {
+  font-family: var(--font-brand) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px;
+}
+
+/* Main page and section headings */
+h2,
+h3,
+.section-heading h2,
+.results-heading h2,
+.feature-card h3,
+.vendor-card h3,
+.welcome-banner h2,
+.market-banner h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* Dashboard page titles */
+.topbar h1,
+.page-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Navigation and descriptions */
+.nav-item,
+p,
+label,
+small,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+/* Buttons */
+button {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+/* Supporting subheadings */
+.section-heading p,
+.feature-card p {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+
+/* =========================================
+   VENDIGO SIDEBAR TYPOGRAPHY REFINEMENT
+========================================= */
+
+/* Default sidebar font */
+.sidebar,
+.sidebar * {
+  font-family: "Mulish", sans-serif !important;
+}
+
+/* VENDIGO brand name */
+.sidebar h1,
+.sidebar .brand-name,
+.sidebar .logo-text,
+.sidebar .brand-title,
+.sidebar [class*="brand"] h1 {
+  font-family: "Cinzel", serif !important;
+  font-size: 23px;
+  font-weight: 700 !important;
+  letter-spacing: 1.3px;
+}
+
+/* Markets on the move tagline */
+.sidebar .tagline,
+.sidebar .brand-subtitle,
+.sidebar [class*="subtitle"] {
+  font-family: "Mulish", sans-serif !important;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
+
+/* Workspace section heading */
+.sidebar h2,
+.sidebar .workspace-title,
+.sidebar .section-label,
+.sidebar [class*="workspace"] {
+  font-family: "Arima Madurai", serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Navigation labels */
+.sidebar nav,
+.sidebar nav *,
+.sidebar .nav-item,
+.sidebar .nav-item *,
+.sidebar button {
+  font-family: "Mulish", sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+/* Account section */
+.sidebar .account-name,
+.sidebar .profile-name,
+.sidebar strong {
+  font-family: "Mulish", sans-serif !important;
+  font-weight: 800;
+}
+
+.sidebar .account-subtitle,
+.sidebar .profile-subtitle {
+  font-family: "Mulish", sans-serif !important;
+  font-weight: 400;
+  font-style: italic;
+}
+
+
+/* =====================================
+   VENDIGO NOTIFICATION CENTRE
+===================================== */
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notification-card {
+  font-family: "Mulish", sans-serif !important;
+}
+
+.notification-card strong {
+  font-family: "Mulish", sans-serif !important;
+  font-size: 16px;
+  font-weight: 800;
+  color: #183D2B;
+}
+
+.notification-card p {
+  font-family: "Mulish", sans-serif !important;
+  font-size: 14px;
+  font-weight: 400;
+  color: #778278;
+}
+
+.notification-card > span {
+  font-family: "Mulish", sans-serif !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: #52745B;
+}
+
+.section-heading h2 {
+  font-family: "Arima Madurai", serif !important;
+  font-weight: 700;
+  color: #183D2B;
+}
+
+.section-heading p {
+  font-family: "Mulish", sans-serif !important;
+}
+
+
+/* ==========================================
+   VENDIGO - CONSISTENT PAGE TYPOGRAPHY
+========================================== */
+
+/* Body and form typography */
+.main-area,
+.main-area p,
+.main-area span,
+.main-area label,
+.main-area input,
+.main-area select,
+.main-area textarea,
+.main-area button,
+.main-area small {
+  font-family: "Mulish", sans-serif !important;
+}
+
+/* Section headings */
+.main-area h2,
+.main-area h3,
+.main-area h4,
+.section-heading h2 {
+  font-family: "Arima Madurai", serif !important;
+  font-weight: 700;
+  color: #183D2B;
+}
+
+/* Main page title */
+.main-area .topbar h1 {
+  font-family: "Arima Madurai", serif !important;
+  font-weight: 700;
+}
+
+/* Form labels */
+.main-area label {
+  font-weight: 700;
+  color: #284735;
+}
+
+/* Input text */
+.main-area input,
+.main-area select,
+.main-area textarea {
+  font-size: 15px;
+  font-weight: 500;
+  color: #26372D;
+}
+
+/* Supporting descriptions */
+.main-area .muted,
+.main-area .section-heading p {
+  font-family: "Mulish", sans-serif !important;
+  font-weight: 400;
+  color: #778278;
+}
+
+/* Request activity */
+.request-history,
+.request-history *,
+.request-info,
+.request-info * {
+  font-family: "Mulish", sans-serif !important;
+}
+
+
+/* =====================================
+   VENDIGO AUTHENTICATION EXPERIENCE
+===================================== */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+  position: relative;
+  overflow: hidden;
+  background: #f6f1e7;
+  font-family: "Mulish", sans-serif;
+}
+
+.auth-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-decoration-one {
+  width: 390px;
+  height: 390px;
+  background: #dce8d8;
+  top: -180px;
+  left: -130px;
+  opacity: .75;
+}
+
+.auth-decoration-two {
+  width: 340px;
+  height: 340px;
+  background: #f5d8cb;
+  bottom: -170px;
+  right: -110px;
+  opacity: .7;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 465px;
+  background: #fffdf8;
+  border: 1px solid #e9e1d3;
+  border-radius: 23px;
+  padding: 36px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 20px 65px rgba(31, 55, 38, .10);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  background: #183d2b;
+  color: #fff9ed;
+  border-radius: 15px;
+  font-family: "Cinzel", serif;
+  font-size: 25px;
+}
+
+.auth-brand h1 {
+  color: #183d2b;
+  font-family: "Cinzel", serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.auth-brand p,
+.auth-intro p,
+.auth-footer p {
+  font-family: "Mulish", sans-serif;
+  color: #788277;
+}
+
+.auth-brand p {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.auth-eyebrow {
+  color: #b66c57;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.auth-intro {
+  margin-bottom: 24px;
+}
+
+.auth-intro h2 {
+  font-family: "Arima Madurai", serif;
+  color: #183d2b;
+  font-size: 29px;
+  margin: 8px 0;
+}
+
+.auth-intro p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f1eee5;
+  border-radius: 11px;
+  padding: 5px;
+  gap: 5px;
+  margin-bottom: 22px;
+}
+
+.auth-tabs button {
+  padding: 11px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #657267;
+  font-family: "Mulish", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-tabs button.selected {
+  color: #183d2b;
+  background: #fffdf8;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form label {
+  font-family: "Mulish", sans-serif;
+  color: #284735;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 7px;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #e1dfd4;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: #fffefa;
+  color: #26372d;
+  font-family: "Mulish", sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #64836a;
+  box-shadow: 0 0 0 3px rgba(100,131,106,.12);
+}
+
+.auth-phone-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e1dfd4;
+  border-radius: 9px;
+  background: #fffefa;
+  padding-left: 14px;
+}
+
+.auth-phone-field span {
+  color: #64836a;
+}
+
+.auth-phone-field input {
+  border: 0;
+  box-shadow: none !important;
+}
+
+.auth-otp-input {
+  text-align: center;
+  font-size: 22px !important;
+  letter-spacing: 9px;
+  font-weight: 800;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 49px;
+  border: 0;
+  border-radius: 9px;
+  background: #183d2b;
+  color: #fffdf6;
+  font-family: "Mulish", sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.auth-submit:hover {
+  background: #28543a;
+  transform: translateY(-1px);
+}
+
+.auth-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.auth-back {
+  background: transparent;
+  border: 0;
+  color: #55735b;
+  padding: 12px;
+  cursor: pointer;
+  font-family: "Mulish", sans-serif;
+  font-weight: 700;
+}
+
+.auth-error,
+.auth-message {
+  padding: 12px;
+  border-radius: 9px;
+  margin-bottom: 14px;
+  font-family: "Mulish", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  color: #963f36;
+  background: #fbe8e1;
+}
+
+.auth-message {
+  color: #28543a;
+  background: #e7efe3;
+}
+
+.auth-footer {
+  border-top: 1px solid #eee8dc;
+  margin-top: 28px;
+  padding-top: 18px;
+  text-align: center;
+}
+
+.auth-footer span {
+  color: #183d2b;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.auth-footer p {
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #f6f1e7;
+  color: #183d2b;
+  font-family: "Mulish", sans-serif;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-logout-button {
+  padding: 11px 16px;
+  border: 1px solid #e4d9c9;
+  border-radius: 9px;
+  background: #fffdf8;
+  color: #8f5144;
+  font-family: "Mulish", sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .auth-card {
+    padding: 26px 20px;
+  }
+
+  .auth-intro h2 {
+    font-size: 25px;
+  }
+
+  .topbar-actions {
+    flex-wrap: wrap;
+  }
+}
+
