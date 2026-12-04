@@ -8,6 +8,7 @@ venv/
 .venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Node.js
 node_modules/
@@ -15,3 +16,6 @@ dist/
 
 # System files
 .DS_Store
+
+# Backend backup files
+**/api.backup.js
