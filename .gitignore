@@ -1,21 +1,26 @@
-# Environment variables and secrets
+# Node
+node_modules/
+dist/
+coverage/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Env files (templates are committed)
 .env
 .env.*
 !.env.example
+!.env.mock
 
-# Python
-venv/
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Node.js
-node_modules/
-dist/
-
-# System files
+# OS / logs
 .DS_Store
+*.log
 
-# Backend backup files
-**/api.backup.js
+# Playwright
+playwright-report/
+test-results/

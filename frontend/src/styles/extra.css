@@ -1,0 +1,19 @@
+/* Only invisible additions: a keyboard "skip to content" link that shows on focus. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #183d2b;
+  color: #fff;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* The page container receives focus after navigation; it should not show a focus ring. */
+.main-area:focus {
+  outline: none;
+}

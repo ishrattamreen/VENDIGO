@@ -48,5 +48,5 @@ class LogoutResponse(BaseModel):
     message: str
 
 
-class LogoutRequest(BaseModel):
+class RefreshTokenRequest(BaseModel):
     refresh_token: str = Field(min_length=1)
