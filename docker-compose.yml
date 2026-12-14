@@ -1,0 +1,23 @@
+# Runs the API and the website. The database is Supabase: use your hosted project, or the local one
+# from `supabase start` (see supabase/README.md). Fill in backend/.env first.
+#
+#   docker compose up --build        ->  website http://localhost:8080 , API http://localhost:8000/docs
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      # The browser calls the API from the website's origin.
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+    ports: ["8000:8000"]
+    extra_hosts:
+      # Lets the container reach a Supabase started on your machine (SUPABASE_URL=http://host.docker.internal:54321).
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports: ["8080:80"]
+    depends_on: [backend]

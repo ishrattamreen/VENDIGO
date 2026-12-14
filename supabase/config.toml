@@ -1,0 +1,28 @@
+# Local Supabase stack for development (`supabase start`, needs Docker).
+# Written by hand: if the CLI complains, run `supabase init` and copy the [auth.sms] section over.
+project_id = "vendigo"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+
+# Fixed OTPs so you can sign in locally without an SMS provider.
+# Phone number (digits only, no "+") = code. Codes must be 6 digits.
+[auth.sms.test_otp]
+919999999901 = "123456"
+919999999902 = "123456"
