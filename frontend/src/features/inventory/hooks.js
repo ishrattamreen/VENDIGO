@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useListQuery } from "../../lib/listQuery";
 import { queryKeys } from "../../lib/queryKeys";
 import * as api from "./api";
 
@@ -12,7 +13,7 @@ const toItem = (i) => ({
 });
 
 export const useInventory = () =>
-  useQuery({ queryKey: queryKeys.inventory, queryFn: async () => (await api.listInventory()).map(toItem) });
+  useListQuery({ queryKey: queryKeys.inventory, queryFn: async () => (await api.listInventory()).map(toItem) });
 
 export function useAddProduct() {
   const qc = useQueryClient();

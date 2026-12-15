@@ -1,10 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useListQuery } from "../../lib/listQuery";
 import { queryKeys } from "../../lib/queryKeys";
 import * as api from "./api";
 import { toVendor } from "./model";
 
 export const useVendors = () =>
-  useQuery({
+  useListQuery({
     queryKey: queryKeys.vendors,
     queryFn: async () => (await api.listVendors()).map(toVendor),
     refetchInterval: 30_000,

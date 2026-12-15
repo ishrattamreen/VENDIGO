@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useListQuery } from "../../lib/listQuery";
 import { queryKeys } from "../../lib/queryKeys";
 import * as api from "./api";
 
@@ -6,7 +7,7 @@ import * as api from "./api";
 export const stopRequestMessage = (r) => `Stop request sent to ${r.vendorName} in ${r.vendorArea}.`;
 
 export const useStopRequests = () =>
-  useQuery({
+  useListQuery({
     queryKey: queryKeys.stopRequests,
     queryFn: async () =>
       (await api.listStopRequests()).map((r) => ({
